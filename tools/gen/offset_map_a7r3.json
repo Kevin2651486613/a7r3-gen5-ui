@@ -1,0 +1,26 @@
+{
+  "_doc": "ZVE10 appFwBoot_g4host.c 真機路徑的四代偏移 -> A7R3 phase3d libObj_a7r3.so（md5 5e27e298…，與設備一致）。驗證方式見 status。",
+  "libObj": {
+    "rm_wait":            {"zve10": "0x775120", "a7r3": "0x718fc0", "verify": "prologue bytes f0b583b0441e00af == ZVE10 signature"},
+    "rm_wait_sig":        {"zve10": "0x7755b0", "a7r3": "0x719450", "verify": "prologue bytes f0b583b000af124d == ZVE10 signature"},
+    "rm_exit":            {"zve10": "0x774111", "a7r3": "0x717fb1", "verify": "delta to rm_reg_exit export identical (0x710); callee structure identical"},
+    "grm_term":           {"zve10": "0x6f923d", "a7r3": "0x6fe325", "verify": "unique 10-byte pattern (push r7,lr; movs r1,#6; add r7; movs r0,#2; bl; bl; ldr; ldr[+0xc]; blx)"},
+    "infra_tp_sus":       {"zve10": "0x8b9e54", "a7r3": "0x843c38", "verify": "export name infra_tp_sus; prologue b0b584b004af0546 == ZVE10 signature"},
+    "InfraTp::GetInstance": {"zve10": "0x8b9d54", "a7r3": "0x843b38", "verify": "export name"},
+    "InfraInput::GetInstance": {"zve10": "0x8c22a0", "a7r3": "0x84c004", "verify": "export name"},
+    "input_retire_send":  {"zve10": "0x8c0db8", "a7r3": "0x84ab28", "verify": "prologue 2de9f0478ab004af == ZVE10 signature; fingerprint jaccard 0.932 (next 0.031)"},
+    "queue_ids": {"values": ["0x007b002b", "0x007b0026", "0x007a0020", "0x007a804c"], "verify": "same literal occurrence counts in ZVE10 and A7R3 libObj"}
+  },
+  "libObj_unmapped": {
+    "callback_direct":          {"zve10": "0x11fd46", "a7r3": null, "note": "fingerprint best 0.824 at 0x3c30a8 but 0 mod 4 vs ZVE10 2 mod 4: 不可靠，守衛跳過"},
+    "callback_dial_signed_speed": {"zve10": "0x11ece5", "a7r3": null, "note": "fingerprint best 0.059: 不可靠，守衛跳過"},
+    "pthread_create_GOT_slot": {"zve10": "0x13d92b0", "a7r3": null, "note": "ZVE10 源碼注釋為 pthread_create，但該槽實為 _ZN5MprIf12EnterDubbingEm 的 JUMP_SLOT：ZVE10 bug，不照搬"},
+    "struct_offsets_obj":        {"values": ["+0x28", "+0x24", "+0x2c", "+0x78", "+0x18"], "note": "g4 對象內字段偏移未驗證，使用前需核對"}
+  },
+  "libmpr": {
+    "log_queue_read_crash_guard": {"zve10": "0x7eed8c", "a7r3": null, "note": "無導出符號，短包裝函數指紋不可靠：守衛跳過；ZVE10 的 GOT pthread 追踪槽 0xc49994 同樣跳過"}
+  },
+  "gen5_unchanged": {
+    "note": "libOb5 / appFw 偏移（如 0x124a18、0x208004、0x54e789、0x377ae50）與 ZV-1M2 2.01 相同，改名保持 hash，無需映射"
+  }
+}
